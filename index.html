@@ -4,11 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You 🌷 | Merry Christmas</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#100817">
+<title>A Little Christmas Magic ♡</title>
 
 <style>
 * {
@@ -17,726 +14,948 @@
   box-sizing: border-box;
 }
 
-:root {
-  --pink: #f7b9d2;
-  --lavender: #d8c4ff;
-  --gold: #f4d9a6;
-}
-
 body {
   min-height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 35%,
-    #38213f 0%, #1b1229 48%, #100d1b 100%);
-  color: #fff5fb;
-  font-family: 'Montserrat', sans-serif;
+  background: #100817;
+  color: #fff0f7;
+  font-family: Georgia, serif;
+}
+
+#christmas {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #47213f 0%,
+    #211027 48%,
+    #0d0815 100%
+  );
 }
 
 .stars {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
-    radial-gradient(2px 2px at 80% 30%, #f7cde0 99%, transparent),
-    radial-gradient(1px 1px at 40% 75%, white 99%, transparent),
-    radial-gradient(2px 2px at 65% 85%, #d8c4ff 99%, transparent),
-    radial-gradient(1px 1px at 25% 55%, white 99%, transparent);
-  background-size: 190px 190px;
-  opacity: .65;
-  animation: twinkle 5s ease-in-out infinite alternate;
-  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: #ffd6e8;
+  animation: twinkle 3s infinite ease-in-out;
 }
 
 @keyframes twinkle {
-  from { opacity: .3; }
-  to { opacity: .9; }
+  0%, 100% {
+    opacity: .15;
+    transform: scale(.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
 }
 
-#snow {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.snowflake {
+.snow {
   position: absolute;
   top: -20px;
-  color: white;
-  opacity: .65;
-  animation: snowfall linear infinite;
+  color: #ffe5f1;
+  pointer-events: none;
+  animation: snowfall linear forwards;
+  z-index: 2;
 }
 
 @keyframes snowfall {
   to {
-    transform: translateY(110vh) translateX(35px) rotate(360deg);
+    transform: translateY(110vh) translateX(50px);
+    opacity: 0;
   }
 }
 
-.screen {
-  position: fixed;
+.scene {
+  position: absolute;
   inset: 0;
-  z-index: 2;
+  padding: 25px;
   display: none;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow-y: auto;
-  padding: 30px 18px;
+  flex-direction: column;
   text-align: center;
+  z-index: 3;
+  animation: appear 1.2s ease;
 }
 
-.screen.active {
+.scene.active {
   display: flex;
-  animation: appear 1s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.eyebrow {
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
-}
-
-.opening-content {
-  width: 100%;
-  max-width: 650px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 30px 15px;
-}
-
-.flower {
-  color: var(--pink);
-  font-size: 40px;
-  margin: 4px 0 12px;
-  animation: glow 3s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-  to { text-shadow: 0 0 30px #f4a9cc, 0 0 50px #b68aff; }
+.small {
+  color: #f3b9d4;
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
 }
 
 h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(65px, 12vw, 105px);
-  font-weight: 400;
-  color: #f8c8dc;
-  text-shadow: 0 0 25px #d78bb9;
+  font-size: clamp(35px, 7vw, 65px);
+  font-weight: normal;
+  line-height: 1.2;
+  color: #ffe4f0;
+  text-shadow: 0 0 25px #ff8fbe88;
 }
 
-h1 span { font-size: .45em; }
-
-.opening-line {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(21px, 4vw, 29px);
-  font-style: italic;
-  line-height: 1.5;
-  margin-top: 25px;
+.subtitle {
+  margin-top: 20px;
+  color: #e9bfd4;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 450px;
 }
 
-.small-note {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #c9aabd;
-  margin-top: 16px;
-}
-
-.glow-button {
-  margin-top: 30px;
-  padding: 14px 28px;
-  border: 1px solid #f4bdd7;
+button {
+  margin-top: 35px;
+  padding: 14px 30px;
+  border: 1px solid #f5b5d2;
   border-radius: 40px;
-  background: linear-gradient(120deg, #c17ca9, #8873b8);
-  color: white;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
+  background: #f5b5d2;
+  color: #32152b;
+  font-size: 14px;
+  letter-spacing: 1px;
   cursor: pointer;
-  box-shadow: 0 0 20px #d58dbb55;
-  transition: .3s ease;
+  transition: .3s;
 }
 
-.glow-button:hover {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 0 35px #e8a8d9aa;
+button:hover {
+  background: #fff0f7;
+  transform: scale(1.06);
+  box-shadow: 0 0 25px #ffafd6;
 }
 
-.bottom-note {
-  margin-top: 38px;
-  color: #a995b5;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
+/* PORTRAIT CANVAS */
 
-.scene-heading {
-  margin-bottom: 15px;
-  max-width: 650px;
-}
-
-.scene-heading h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(29px, 5vw, 43px);
-  font-weight: 400;
-  color: #f5c8dc;
-}
-
-.scene-heading p:last-child {
-  color: #c9b4cc;
-  font-size: 12px;
-  margin-top: 10px;
-  line-height: 1.7;
-}
-
-.canvas-wrap {
-  width: min(90vw, 480px);
-  height: min(53vh, 430px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#photoCanvas {
-  width: 100%;
-  height: 100%;
+#portrait {
   display: block;
+  width: min(90vw, 900px);
+  height: 70vh;
+  max-height: 540px;
+  cursor: pointer;
 }
 
-.formation-caption,
-.reveal-caption {
-  color: #e4c9dd;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  font-style: italic;
-  margin-top: 10px;
-}
-
-.hidden { display: none !important; }
+/* PHOTO */
 
 .photo-frame {
-  position: relative;
-  width: min(75vw, 340px);
-  max-height: 48vh;
-  aspect-ratio: 3 / 4;
+  width: min(75vw, 370px);
+  max-height: 70vh;
   padding: 9px;
-  border: 1px solid #e9b9d9;
-  border-radius: 170px 170px 20px 20px;
-  background: linear-gradient(145deg, #f6c7df, #a58acb, #f6d7a5);
-  box-shadow: 0 0 25px #e7a6d855, 0 0 70px #bb8ad633;
-  margin: 15px 0;
-  animation: floatPhoto 5s ease-in-out infinite;
-}
-
-@keyframes floatPhoto {
-  50% { transform: translateY(-10px); }
+  border: 1px solid #f7bad7;
+  border-radius: 15px;
+  background: #f7c5df22;
+  box-shadow: 0 0 40px #f58dbb44;
+  overflow: hidden;
+  animation: photoReveal 2s ease both;
 }
 
 .photo-frame img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 165px 165px 13px 13px;
+  max-height: 53vh;
+  display: block;
+  object-fit: contain;
+  border-radius: 9px;
 }
 
-.letter-card {
-  width: min(92vw, 620px);
-  max-height: 85vh;
+@keyframes photoReveal {
+  from {
+    opacity: 0;
+    transform: scale(.75);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* LETTER */
+
+.letter {
+  max-width: 560px;
+  width: 100%;
+  max-height: 70vh;
   overflow-y: auto;
-  padding: 38px clamp(20px, 6vw, 48px);
-  background: linear-gradient(145deg, #fff0f5, #f5e7fa);
-  color: #563c55;
-  border: 1px solid #f7c7dc;
-  border-radius: 15px;
-  box-shadow: 0 0 45px #d59bc455;
-  text-align: left;
+  padding: 30px;
+  border: 1px solid #f4b6d1;
+  border-radius: 18px;
+  background: #ffffff0c;
+  box-shadow: 0 0 35px #ed8ebc22;
+  line-height: 2;
+  color: #f8dbea;
+  font-size: 16px;
 }
-
-.letter-card .eyebrow {
-  text-align: center;
-  color: #a16b91;
-}
-
-.letter-card h2 {
-  text-align: center;
-  font-family: 'Great Vibes', cursive;
-  font-size: 48px;
-  color: #9b628f;
-  font-weight: 400;
-  margin-bottom: 25px;
-}
-
-.letter-body {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  line-height: 1.75;
-}
-
-.letter-body p { margin-bottom: 18px; }
 
 .signature {
-  text-align: right;
-  font-family: 'Great Vibes', cursive;
-  font-size: 30px;
-  color: #a15d91;
-  margin-top: 30px;
+  margin-top: 25px;
+  color: #ffb9d7;
+  font-style: italic;
+  font-size: 22px;
 }
 
-.letter-footer {
-  text-align: center;
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: #a16b91;
-  margin-top: 30px;
-}
-
-.music-toggle {
+.music {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
   z-index: 10;
-  border: 1px solid #d9a9d5;
-  border-radius: 30px;
-  padding: 10px 15px;
-  color: white;
-  background: #4b315cdd;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  bottom: 20px;
+  right: 20px;
+  border: 1px solid #f5b5d2;
+  border-radius: 50px;
+  padding: 10px 16px;
+  color: #ffe3f0;
+  background: #32172e;
+  font-size: 12px;
   cursor: pointer;
 }
 
-@media (max-height: 700px) {
-  .opening-content { padding: 15px; }
-  .flower { margin: 0 0 5px; }
-  .opening-line { margin-top: 15px; }
-  .glow-button { margin-top: 20px; }
-  .bottom-note { margin-top: 22px; }
-  .canvas-wrap { height: 43vh; }
+.heart {
+  color: #ff9fc9;
+  font-size: 25px;
+  margin-top: 20px;
+  animation: heartbeat 1.5s infinite;
 }
 
-@media (max-width: 480px) {
-  .eyebrow { letter-spacing: 3px; }
-  .letter-body { font-size: 18px; }
-  .letter-card { padding-top: 28px; padding-bottom: 28px; }
+@keyframes heartbeat {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+@media(max-width: 500px) {
+  .letter {
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .small {
+    letter-spacing: 3px;
+  }
+
+  #portrait {
+    width: 96vw;
+    height: 50vh;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
-<div id="snow"></div>
+<main id="christmas">
 
-<!-- OPENING -->
-<section class="screen active" id="opening">
-  <div class="opening-content">
-    <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
-    <div class="flower">✿</div>
-    <h1>For Tulii <span>🌷</span></h1>
+<div class="stars" id="stars"></div>
 
-    <p class="opening-line">
-      Somewhere between the stars,<br>
-      I found my favourite person.
-    </p>
+<!-- ===================================
+     SCENE 1: OPENING
+=================================== -->
 
-    <p class="small-note">A little universe, made just for you.</p>
+<section class="scene active" id="opening">
 
-    <button class="glow-button" id="enterBtn">
-      Open your gift ♡
-    </button>
+  <div class="small">A little Christmas surprise</div>
 
-    <p class="bottom-note">MADE WITH LOVE, JUST FOR YOU</p>
-  </div>
-</section>
+  <h1>Somewhere between the stars</h1>
 
-<!-- FORMATION -->
-<section class="screen" id="formation">
-  <div class="scene-heading">
-    <p class="eyebrow">A LITTLE BIT OF MAGIC</p>
-    <h2>Every little star has a place...</h2>
-    <p>And somehow, they all lead to you.</p>
-  </div>
-
-  <div class="canvas-wrap">
-    <canvas id="photoCanvas"></canvas>
-  </div>
-
-  <p class="formation-caption" id="formationCaption">
-    Gathering a thousand little pieces of magic...
+  <p class="subtitle">
+    I found my favourite person.<br>
+    And this little universe is for her.
   </p>
 
-  <button class="glow-button hidden" id="revealBtn">
-    A little more magic ♡
-  </button>
+  <button id="start">Open your gift ♡</button>
+
+  <div class="heart">♡</div>
+
 </section>
 
-<!-- REVEAL -->
-<section class="screen" id="reveal">
-  <div class="scene-heading">
-    <p class="eyebrow">MY FAVOURITE VIEW</p>
-    <h2>There you are...</h2>
-    <p>Some things are simply too beautiful to put into words.</p>
-  </div>
+
+<!-- ===================================
+     SCENE 2: GIFT INTRODUCTION
+=================================== -->
+
+<section class="scene" id="formation">
+
+  <div class="small">Made with love</div>
+
+  <h1>For My Favourite Person Tuli 🌷</h1>
+
+  <p class="subtitle">
+    Some people make ordinary days<br>
+    feel a little more magical.
+  </p>
+
+  <button id="showPhoto">
+    There's something for you ♡
+  </button>
+
+</section>
+
+
+<!-- ===================================
+     SCENE 3: ASCII / DOT PORTRAIT
+=================================== -->
+
+<section class="scene" id="portraitScene">
+
+  <div class="small">A little piece of you</div>
+
+  <h1 style="font-size:clamp(25px,5vw,42px)">
+    Made of a thousand little stars
+  </h1>
+
+  <canvas
+  id="portrait"
+  width="800"
+  height="1200"
+></canvas>
+
+  <p class="subtitle">
+    Even among a million stars,<br>
+    I'd recognise you. ♡
+  </p>
+
+  <button id="portraitNext">
+    Reveal the real magic ♡
+  </button>
+
+</section>
+
+
+<!-- ===================================
+     SCENE 4: REAL PHOTO REVEAL
+=================================== -->
+
+<section class="scene" id="reveal">
+
+  <div class="small">My favourite view</div>
 
   <div class="photo-frame">
-    <img id="revealedPhoto" src="her-photo.webp" alt="A special person">
+
+    <img
+      id="herPhoto"
+      src="https://raw.githubusercontent.com/patrasabujkrishna/Christmass/main/her-photo.jpg"
+      alt="A special person"
+    >
+
   </div>
 
-  <p class="reveal-caption">My favourite little universe. ✨</p>
+  <p class="subtitle">
+    If I could keep one beautiful moment,<br>
+    I'd choose one with you.
+  </p>
 
-  <button class="glow-button" id="letterBtn">
-    One last little surprise ♡
+  <button id="openLetter">
+    One last thing... ♡
   </button>
+
 </section>
 
-<!-- LETTER -->
-<section class="screen" id="letter">
-  <div class="letter-card">
-    <p class="eyebrow">A LETTER FOR YOU</p>
-    <h2>Dear Tulii,</h2>
 
-    <div class="letter-body">
-      <p>Merry Christmas, my favourite person. 🌷</p>
+<!-- ===================================
+     SCENE 5: LETTER
+=================================== -->
 
-      <p>
-        I wanted to make you something a little different this Christmas.
-        Not something grand or expensive, but something made with time,
-        little details and a whole lot of affection.
-      </p>
+<section class="scene" id="letter">
 
-      <p>
-        Somewhere in this enormous universe, among billions of stars
-        and countless little stories, I am grateful that our paths crossed.
-      </p>
+  <div class="small">A little note from my heart</div>
 
-      <p>
-        I hope life gives you countless reasons to smile, days that
-        feel gentle, dreams that come true, and all the happiness
-        your heart deserves.
-      </p>
+  <div class="letter">
 
-      <p>
-        Keep being your lovely, irreplaceable self.
-        Never forget how special you are. ♡
-      </p>
+    Merry Christmas, my favourite person. ♡
 
-      <p class="signature">
-        With all my love,<br>
-        Your Subbu ♡
-      </p>
+    <br><br>
+
+    I don't know how to make the stars shine
+    brighter, or how to wrap the whole universe
+    into a gift.
+
+    <br><br>
+
+    But I wanted to make something that could
+    remind you how special you are.
+
+    <br><br>
+
+    May your days be filled with warmth,
+    little joys, beautiful dreams and countless
+    reasons to smile.
+
+    <br><br>
+
+    And whenever life feels a little less magical,
+    remember that somewhere, someone is
+    silently wishing the very best for you.
+
+    <div class="signature">
+      Your Subbu ♡
     </div>
 
-    <div class="letter-footer">✧ MERRY CHRISTMAS ✧</div>
   </div>
+
+  <div class="heart">♡</div>
+
 </section>
 
-<button id="musicToggle" class="music-toggle">
-  ♫ <span>Music On</span>
+
+<audio id="music" loop></audio>
+
+<button class="music" id="musicToggle" style="display:none">
+  ♫ Music
 </button>
 
-<audio id="music" preload="auto"></audio>
+</main>
+
+
+<!-- =========================================
+     MAIN JAVASCRIPT
+========================================= -->
 
 <script>
-// ===================================
-// MUSIC FILES — CHANGE FILENAMES HERE
-// ===================================
 
-const songs = {
-  opening: "christmas.mp3",
-  formation: "dreamy.mp3",
-  reveal: "romantic.mp3",
-  letter: "letter.mp3"
+// ============================================
+// PERSONAL SETTINGS
+// ============================================
+
+const SONGS = {
+  opening: "",
+  formation: "",
+  portraitScene: "https://raw.githubusercontent.com/patrasabujkrishna/Christmass/main/snapgram.io_DhVSHQ2gPFy.mp3",
+  reveal: "https://raw.githubusercontent.com/patrasabujkrishna/Christmass/main/Until%201%20Found%20you.mp3",
+  letter: ""
 };
 
-const music = document.getElementById("music");
-const musicToggle = document.getElementById("musicToggle");
 
-let currentScene = "";
-let musicEnabled = true;
-let transitionNumber = 0;
+// ============================================
+// STARS
+// ============================================
 
-// ===================================
-// MUSIC TRANSITIONS
-// ===================================
+const stars = document.getElementById("stars");
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+for (let i = 0; i < 75; i++) {
 
-async function playMusic(scene) {
-  if (!musicEnabled) return;
+  const star = document.createElement("span");
 
-  const id = ++transitionNumber;
+  star.className = "star";
+  star.textContent = "✦";
 
-  if (!music.paused) {
-    const initialVolume = music.volume;
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (5 + Math.random() * 12) + "px";
+  star.style.animationDelay = Math.random() * 4 + "s";
 
-    for (let i = 0; i < 10; i++) {
-      if (id !== transitionNumber) return;
-      music.volume = initialVolume * (1 - (i + 1) / 10);
-      await sleep(35);
-    }
-  }
-
-  if (id !== transitionNumber) return;
-
-  music.pause();
-  music.src = songs[scene];
-  music.volume = 0;
-
-  try {
-    await music.play();
-
-    for (let i = 0; i < 20; i++) {
-      if (id !== transitionNumber) return;
-      music.volume = Math.min(0.65, (i + 1) * 0.033);
-      await sleep(45);
-    }
-  } catch (error) {
-    console.log("Music playback error:", error);
-  }
-
-  if (id === transitionNumber) {
-    musicToggle.innerHTML = "♫ <span>Music On</span>";
-  }
+  stars.appendChild(star);
 }
 
-musicToggle.addEventListener("click", async () => {
-  if (musicEnabled) {
-    musicEnabled = false;
-    transitionNumber++;
-    music.pause();
-    musicToggle.innerHTML = "♫ <span>Music Off</span>";
-  } else {
-    musicEnabled = true;
-    musicToggle.innerHTML = "♫ <span>Music On</span>";
-    if (currentScene) await playMusic(currentScene);
+
+// ============================================
+// SNOWFALL
+// ============================================
+
+setInterval(() => {
+
+  const snow = document.createElement("span");
+
+  snow.className = "snow";
+  snow.textContent = Math.random() > .5 ? "❄" : "·";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (8 + Math.random() * 13) + "px";
+  snow.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+  document.getElementById("christmas").appendChild(snow);
+
+  setTimeout(() => snow.remove(), 13000);
+
+}, 180);
+
+
+// ============================================
+// MUSIC
+// ============================================
+
+const audio = document.getElementById("music");
+const musicButton = document.getElementById("musicToggle");
+musicButton.addEventListener("click", async function() {
+
+    if (audio.paused) {
+        try {
+            await audio.play();
+            musicButton.innerHTML = "♫ Music on";
+        } catch (error) {
+            console.log(error);
+            musicButton.innerHTML = "♫ Music error";
+        }
+    } else {
+        audio.pause();
+        musicButton.innerHTML = "♫ Music off";
+    }
+
+});
+function playMusic(sceneName) {
+
+  const song = SONGS[sceneName];
+
+  if (!song) {
+    audio.pause();
+    musicButton.style.display = "none";
+    return;
   }
+
+  if (audio.getAttribute("src") !== song) {
+    audio.src = song;
+  }
+
+  audio.play().catch(() => {});
+
+  musicButton.style.display = "block";
+  musicButton.textContent = "♫ Music on";
+}
+
+musicButton.addEventListener("click", () => {
+
+  if (audio.paused) {
+    audio.play();
+    musicButton.textContent = "♫ Music on";
+  } else {
+    audio.pause();
+    musicButton.textContent = "♫ Music off";
+  }
+
 });
 
-// ===================================
-// SCENE SWITCHING
-// ===================================
 
-function showScene(id) {
-  document.querySelectorAll(".screen").forEach(scene => {
+// ============================================
+// SCENE NAVIGATION
+// ============================================
+
+  
+function goTo(sceneName) {
+
+  document.querySelectorAll(".scene").forEach(scene => {
     scene.classList.remove("active");
   });
 
-  document.getElementById(id).classList.add("active");
+  const nextScene = document.getElementById(sceneName);
+
+  if (!nextScene) {
+    console.error("Scene not found:", sceneName);
+    return;
+  }
+
+  nextScene.classList.add("active");
+
+  // Stop the portrait animation outside its scene.
+  if (sceneName !== "portraitScene" && animId) {
+    cancelAnimationFrame(animId);
+    animId = null;
+  }
+
+  // Start portrait when its scene becomes visible.
+  if (sceneName === "portraitScene" && imageReady) {
+    startPortrait();
+  }
+
+  playMusic(sceneName);
 }
 
-// ===================================
-// SNOWFALL
-// ===================================
 
-const snow = document.getElementById("snow");
+// ============================================
+// BUTTON ACTIONS
+// ============================================
 
-for (let i = 0; i < 45; i++) {
-  const flake = document.createElement("span");
-  flake.className = "snowflake";
-  flake.textContent = Math.random() > .5 ? "✧" : "❄";
-  flake.style.left = Math.random() * 100 + "%";
-  flake.style.fontSize = (7 + Math.random() * 12) + "px";
-  flake.style.animationDuration = (7 + Math.random() * 12) + "s";
-  flake.style.animationDelay = (-Math.random() * 15) + "s";
-  snow.appendChild(flake);
-}
+document.getElementById("start").addEventListener("click", () => {
+  goTo("formation");
+});
 
-// ===================================
-// PHOTO PARTICLE ANIMATION
-// ===================================
+document.getElementById("showPhoto").addEventListener("click", () => {
+  goTo("portraitScene");
+});
 
-const canvas = document.getElementById("photoCanvas");
+document.getElementById("portraitNext").addEventListener("click", () => {
+  goTo("reveal");
+});
+
+document.getElementById("openLetter").addEventListener("click", () => {
+  goTo("letter");
+});
+
+
+// ============================================
+// PHOTO ERROR HANDLING
+// ============================================
+
+document.getElementById("herPhoto").addEventListener("error", () => {
+  console.error("Photo failed to load. Check the GitHub image URL.");
+});
+
+</script>
+
+
+<!-- =========================================
+     ASCII PORTRAIT ENGINE
+========================================= -->
+
+<script>
+
+// ==========================================
+// ASCII PORTRAIT ENGINE - FIXED
+// ==========================================
+
+const PHOTO_URL =
+"https://raw.githubusercontent.com/patrasabujkrishna/Christmass/main/her-photo.jpg";
+
+// SETTINGS
+const SETTINGS = {
+    baseCell: window.innerWidth < 600 ? 2:2.5 ,
+    maxPortraitHeight: 540,
+    contrast: 1.8599999999999999999999,
+    gamma: 0.9,
+    minLuma: 0.06,
+    brightness: .9,
+    formationTime: 5000,
+    characterSize: 1.1,
+    background: "#080808",
+    emojiCount: 25,
+    emojis: ["💖", "🌸"],
+    minZoom: 1,
+    maxZoom: 20,
+    
+};
+
+const CHARS =
+".,:;!abcdefghijklmnoqrstoIl1tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+
+// ==========================================
+// CANVAS SETUP
+// ==========================================
+
+const canvas = document.getElementById("portrait");
 const ctx = canvas.getContext("2d");
 
-const image = new Image();
-let imageReady = false;
+let W, H;
 let particles = [];
-let progress = 0;
-let animationFrame = null;
-let animationStarted = false;
+let emojiParticles = [];
+let startTime = performance.now();
+let imageReady = false;
+let animId = null;
 
-const characters = ["@", "#", "%", "*", "+", "=", "-", ":", ".", "·"];
+  
+// ==========================================
+// IMAGE
+// ==========================================
+let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let panStartX = 0;
+    let panStartY = 0;
+const img = new Image();
+img.crossOrigin = "anonymous";
 
-function prepareCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+// ==========================================
+// IMAGE FITTING
+// ==========================================
 
-  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+function getFitSize(imgW, imgH, screenW, screenH) {
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const padding = 1.5;
+    const maxH = Math.min(
+        screenH * padding,
+        SETTINGS.maxPortraitHeight
+    );
 
-  return { width: rect.width, height: rect.height };
-}
+    const imgRatio = imgW / imgH;
 
-function createParticles() {
-  if (!imageReady) return;
+    let drawH = maxH;
+    let drawW = drawH * imgRatio;
 
-  const { width, height } = prepareCanvas();
-
-  const offscreen = document.createElement("canvas");
-  const offCtx = offscreen.getContext("2d");
-
-  offscreen.width = image.naturalWidth;
-  offscreen.height = image.naturalHeight;
-  offCtx.drawImage(image, 0, 0);
-
-  const scale = Math.min(
-    width * .82 / image.naturalWidth,
-    height * .92 / image.naturalHeight
-  );
-
-  const photoWidth = image.naturalWidth * scale;
-  const photoHeight = image.naturalHeight * scale;
-
-  const offsetX = (width - photoWidth) / 2;
-  const offsetY = (height - photoHeight) / 2;
-
-  const pixels = offCtx.getImageData(
-    0, 0, offscreen.width, offscreen.height
-  ).data;
-
-  particles = [];
-
-  const gap = Math.max(3, Math.floor(image.naturalWidth / 115));
-
-  for (let y = 0; y < image.naturalHeight; y += gap) {
-    for (let x = 0; x < image.naturalWidth; x += gap) {
-      const index = (y * image.naturalWidth + x) * 4;
-
-      const r = pixels[index];
-      const g = pixels[index + 1];
-      const b = pixels[index + 2];
-      const a = pixels[index + 3];
-
-      if (a < 100) continue;
-
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        targetX: offsetX + x * scale,
-        targetY: offsetY + y * scale,
-        color: `rgb(${r},${g},${b})`,
-        character: characters[Math.floor(Math.random() * characters.length)],
-        size: 4 + Math.random() * 2
-      });
+    if (drawW > screenW * padding) {
+        drawW = screenW * padding;
+        drawH = drawW / imgRatio;
     }
-  }
 
-  progress = 0;
+    return {
+        width: drawW,
+        height: drawH,
+        offsetX: (screenW - drawW) / 2,
+        offsetY: (screenH - drawH) / 2
+    };
 }
 
-function drawParticles() {
-  if (currentScene !== "formation") {
-    animationFrame = null;
-    return;
-  }
+// ==========================================
+// CREATE PARTICLES
+// ==========================================
 
-  const rect = canvas.getBoundingClientRect();
-  ctx.clearRect(0, 0, rect.width, rect.height);
+function buildParticles() {
+      particles = [];
+      emojiParticles = [];
+      if (!imageReady) return;
 
-  progress = Math.min(1, progress + .0035);
-  const ease = 1 - Math.pow(1 - progress, 3);
+      SETTINGS.cell = W < 600 ? 2 : 3;
+      const step = SETTINGS.cell;
 
-  particles.forEach(p => {
-    const x = p.x + (p.targetX - p.x) * ease;
-    const y = p.y + (p.targetY - p.y) * ease;
+      const fit = getFitSize(img.naturalWidth, img.naturalHeight, W, H);
+      const targetCols = W < 600 ? 95 : 150;
+      const cols = Math.max(1, Math.floor(fit.width / step));
+      const rows = Math.max(1, Math.floor(fit.height / step));
 
-    ctx.fillStyle = p.color;
-    ctx.globalAlpha = .95;
-    ctx.font = `${p.size}px monospace`;
-    ctx.fillText(p.character, x, y);
-  });
+      const off = document.createElement("canvas");
+      off.width = cols;
+      off.height = rows;
+      const offCtx = off.getContext("2d");
+      offCtx.imageSmoothingEnabled = false;
+      offCtx.drawImage(img, 0, 0, cols, rows);
 
-  ctx.globalAlpha = 1;
+      const data = offCtx.getImageData(0, 0, cols, rows).data;
 
-  if (progress >= 1) {
-    document.getElementById("formationCaption").textContent =
-      "A thousand little pieces of magic, just for you. ♡";
-    document.getElementById("revealBtn").classList.remove("hidden");
-  }
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const idx = (y * cols + x) * 4;
+          const r = data[idx];
+          const g = data[idx + 1];
+          const b = data[idx + 2];
 
-  animationFrame = requestAnimationFrame(drawParticles);
+          let lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          lum = (lum - 0.5) * SETTINGS.contrast + 0.5;
+          lum *= SETTINGS.brightness;
+          lum = Math.max(0, Math.min(1, lum));
+
+          if (lum < 0.08) continue;
+
+          const charIndex = Math.floor(lum * (CHARS.length - 1));
+          const ch = CHARS[charIndex];
+          if (ch === " ") continue;
+
+          const targetX = fit.offsetX + x * step + step / 2;
+          const targetY = fit.offsetY + y * step + step / 2;
+
+          particles.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            startX: Math.random() * W,
+            startY: Math.random() * H,
+            tx: targetX,
+            ty: targetY,
+            ch,
+            alpha: 0.35 + lum * 0.65,
+          });
+        }
+      }
+
+      for (let i = 0; i < SETTINGS.emojiCount; i++) {
+        const anchor = particles[Math.floor(Math.random() * particles.length)];
+        if (!anchor) break;
+        emojiParticles.push({
+          tx: anchor.tx,
+          ty: anchor.ty,
+          emoji: SETTINGS.emojis[i % SETTINGS.emojis.length],
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+// ==========================================
+// RESIZE
+// ==========================================
+
+function resizeCanvas() {
+
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
+
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (imageReady) {
+        buildParticles();
+        startTime = performance.now();
+    }
 }
 
-function startPhotoAnimation() {
-  if (animationStarted) return;
-  animationStarted = true;
+// ==========================================
+// ANIMATION EASING
+// ==========================================
 
-  if (!imageReady) {
-    document.getElementById("formationCaption").textContent =
-      "Loading your little surprise...";
+function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+}
+function startPortrait() {
+    if (!imageReady) return;
 
-    return;
-  }
+    if (animId !== null) {
+        cancelAnimationFrame(animId);
+    }
 
-  createParticles();
-  animationFrame = requestAnimationFrame(drawParticles);
+    resizeCanvas();
+    startTime = performance.now();
+    animId = requestAnimationFrame(animate);
+}
+// ==========================================
+// MAIN ANIMATION
+// ==========================================
+
+function animate(now = performance.now()) {
+
+    ctx.fillStyle = SETTINGS.background;
+
+    ctx.fillRect(0, 0, W, H);
+
+    const elapsed = now - startTime;
+
+    const progress = Math.min(
+        elapsed / SETTINGS.formationTime,
+        1
+    );
+
+    const eased = easeOutCubic(progress);
+
+    ctx.font =
+        `${SETTINGS.baseCell * SETTINGS.characterSize}px monospace`;
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // CHARACTER PARTICLES
+
+    for (let i = 0; i < particles.length; i++) {
+
+        const p = particles[i];
+
+        const x = p.startX + (p.tx - p.startX) * eased;
+        const y = p.startY + (p.ty - p.startY) * eased;
+
+        ctx.fillStyle =
+            `rgba(255,255,255,${p.alpha})`;
+
+        ctx.fillText(p.ch, x, y);
+    }
+
+    // FLOATING EMOJIS
+
+    for (let i = 0; i < emojiParticles.length; i++) {
+
+        const d = emojiParticles[i];
+
+        const wave = Math.sin(
+            now * d.speed + d.phase
+        );
+
+        const yPos = d.y + wave * d.driftY;
+
+        ctx.save();
+
+        ctx.globalAlpha =
+            0.65 + 0.35 * ((wave + 1) / 2);
+
+        ctx.font =
+            `${d.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillText(d.emoji, d.x, yPos);
+
+        ctx.restore();
+    }
+
+    animId = requestAnimationFrame(animate);
 }
 
-image.onload = () => {
-  imageReady = true;
+// ==========================================
+// CLICK TO REPLAY
+// ==========================================
 
-  if (currentScene === "formation" && animationStarted && !animationFrame) {
-    createParticles();
-    animationFrame = requestAnimationFrame(drawParticles);
-  }
+canvas.addEventListener("click", () => {
+
+    if (!imageReady) return;
+
+    particles.forEach(p => {
+
+        p.startX = Math.random() * W;
+        p.startY = Math.random() * H;
+
+    });
+
+    startTime = performance.now();
+});
+
+// ==========================================
+// WINDOW RESIZE
+// ==========================================
+
+window.addEventListener("resize", resizeCanvas);
+
+// ==========================================
+// LOAD IMAGE AND START
+// ==========================================
+
+img.onload = () => {
+
+    imageReady = true;
+
+    resizeCanvas();
+
+    // Wait until the portrait scene opens.
+    // startPortrait() will start the animation.
+
+};
+img.onerror = () => {
+
+    console.error(
+        "Image could not load. Check your GitHub image URL."
+    );
+
+    ctx.fillStyle = "white";
+    ctx.font = "16px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "Unable to load portrait",
+        W / 2,
+        H / 2
+    );
 };
 
-image.onerror = () => {
-  document.getElementById("formationCaption").textContent =
-    "Please check that her-photo.webp is uploaded correctly.";
-};
+img.src = PHOTO_URL;
 
-image.src = "her-photo.webp";
 
-// ===================================
-// BUTTONS
-// ===================================
-
-document.getElementById("enterBtn").addEventListener("click", () => {
-  currentScene = "opening";
-  playMusic("opening");
-
-  showScene("formation");
-  currentScene = "formation";
-
-  setTimeout(() => {
-    if (currentScene === "formation") {
-      playMusic("formation");
-    }
-  }, 3500);
-
-  startPhotoAnimation();
-});
-
-document.getElementById("revealBtn").addEventListener("click", () => {
-  currentScene = "reveal";
-  showScene("reveal");
-  playMusic("reveal");
-});
-
-document.getElementById("letterBtn").addEventListener("click", () => {
-  currentScene = "letter";
-  showScene("letter");
-  playMusic("letter");
-});
-
-// Recalculate photo positions when the browser is resized.
-window.addEventListener("resize", () => {
-  if (imageReady && currentScene === "formation") {
-    createParticles();
-  }
-});
 </script>
 
 </body>
 </html>
+
